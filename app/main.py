@@ -15,7 +15,7 @@ app = FastAPI(title="Document Extraction Service")
 app.include_router(driver_license.router)
 app.include_router(vehicle_registration.router)
 
-# Create all tables in the database (if they don't exist)
+# Create all tables in the database
 Base.metadata.create_all(bind=engine)
 
 # Include your routers
