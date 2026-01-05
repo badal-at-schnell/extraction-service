@@ -30,6 +30,10 @@ class VehicleRegistrationUndercoverCreate(BaseModel):
     amount_paid: Optional[str]
     use_tax: Optional[str]
     sticker_issued: Optional[str]
+    year: Optional[str]
+    document_type: Optional[str]
+    lien_holder: Optional[str]
+    pic: Optional[str]
 
 
 # FICTITIOUS

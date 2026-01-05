@@ -116,6 +116,12 @@ class VehicleRegistrationFictitious(Base):
     wc = Column(String)
     unladen_weight = Column(String)
     certs_typed = Column(String)
+    year = Column(String)
+    document_type = Column(String)
+    lien_holder = Column(String)
+    pic = Column(String)
+
+
 
     master_id = Column(Integer, ForeignKey("vehicle_registration_master.id"))
     master = relationship("VehicleRegistrationMaster", back_populates="fictitious")

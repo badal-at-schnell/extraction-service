@@ -1,18 +1,49 @@
-import json
-from typing import Dict, Any
+# app/utils/abbyy_parser.py
 
+def extract_batch_fields(data: dict):
+    """
+    Extract all field Name:Value pairs from any ABBYY batch JSON structure.
+    Supports:
+        data.BatchId + data.Documents
+        batchId + documents
+    """
 
-def extract_abbyy_fields(json_text: str) -> Dict[str, Any]:
+    # Support both key styles
+    batch_id = (
+        data.get("data", {}).get("BatchId") or
+        data.get("BatchId") or
+        data.get("batchId")
+    )
 
-    data = json.loads(json_text)
-    output: Dict[str, Any] = {}
+    documents = (
+        data.get("data", {}).get("Documents") or
+        data.get("Documents") or
+        data.get("documents") or
+        []
+    )
 
-    for document in data.get("Documents", []):
-        for section in document.get("Sections", []):
-            for field in section.get("Fields", []):
-                name = field.get("Name")
-                value = field.get("Value")
+    result = {
+        "batchId": batch_id,
+        "records": [],
+        "count": 0
+    }
+
+    for document in documents:
+        record = {}
+        sections = document.get("Sections") or document.get("sections") or []
+
+        for section in sections:
+            fields = section.get("Fields") or section.get("fields") or []
+
+            for field in fields:
+                name = field.get("Name") or field.get("name")
+                value = field.get("Value") or field.get("value")
+
                 if name:
-                    output[name] = value
-                                                                                                                                                                                                                                                                                                                                                                                                                                                        
-    return output
+                    record[name] = value
+
+        if record:
+            result["records"].append(record)
+
+    result["count"] = len(result["records"])
+    return result
