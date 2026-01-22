@@ -109,10 +109,8 @@ def extract_driver_license(payload: Dict[str, Any]):
     for doc in documents:
         fields = doc["fields"]
 
-        # Map fields according to DL_FIELD_MAP
         mapped = {v: fields.get(k) for k, v in DL_FIELD_MAP.items() if k in fields}
 
-        # Extract contact correctly (case-sensitive)
         # contact = mapped.pop("Contact", None)
 
         results.append({

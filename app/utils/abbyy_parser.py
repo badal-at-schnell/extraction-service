@@ -1,5 +1,3 @@
-# app/utils/abbyy_parser.py
-
 def extract_batch_fields(data: dict):
     """
     Extract all field Name:Value pairs from any ABBYY batch JSON structure.
@@ -8,7 +6,7 @@ def extract_batch_fields(data: dict):
         batchId + documents
     """
 
-    # Support both key styles
+
     batch_id = (
         data.get("data", {}).get("BatchId") or
         data.get("BatchId") or
